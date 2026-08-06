@@ -1,0 +1,38 @@
+# Python bytecode and caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Streamlit and local app state
+.streamlit/
+
+# IDE/editor settings
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Generated pipeline outputs
+src/runs/
+src/output/
+app/runs/
+app/output/
+
+# Temporary files
+*.log
+*.tmp
+*.temp
