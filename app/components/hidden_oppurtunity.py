@@ -1,5 +1,6 @@
 import streamlit as st
 import plotly.express as px
+from metrics.metrics import build_hidden_opportunities
 
 def render_hidden_opportunity(product_df):
     try:
@@ -58,20 +59,8 @@ def render_hidden_opportunity(product_df):
         with sub_tab2:
             st.markdown("### 📈 Priority Opportunity Actions")
 
-            opportunities = product_df.copy()
-            opportunities["penetration_rank"] = opportunities["basket_penetration"].rank(pct=True)
-            opportunities["sales_rank"] = opportunities["avg_monthly_sales"].rank(pct=True)
-            opportunities["opportunity_score"] = opportunities["penetration_rank"] + (1 - opportunities["sales_rank"])
-
-            strict_opportunities = opportunities[
-                (opportunities["basket_penetration"] > opportunities["basket_penetration"].quantile(0.75)) &
-                (opportunities["avg_monthly_sales"] < opportunities["avg_monthly_sales"].quantile(0.50))
-            ].copy()
-
-            if strict_opportunities.empty:
-                strict_opportunities = opportunities.sort_values("opportunity_score", ascending=False).head(6).copy()
-
-            top_three = strict_opportunities.sort_values("opportunity_score", ascending=False).head(3).copy()
+            strict_opportunities = build_hidden_opportunities(product_df)
+            top_three = strict_opportunities.head(3)
 
             st.markdown("#### Top Hidden Revenue Drivers")
             for _, row in top_three.iterrows():
@@ -80,13 +69,12 @@ def render_hidden_opportunity(product_df):
                     f"(purchase rate: {row['basket_penetration'] * 100:.1f}%)."
                 )
 
-            strict_opportunities["Recommended Action"] = "Pair with popular products; feature in recommendations"
             opp_display = strict_opportunities[[
                 "Product", "segment", "avg_monthly_sales", "basket_penetration", "opportunity_score", "Recommended Action"
             ]]
 
             st.dataframe(
-                opp_display.sort_values("opportunity_score", ascending=False),
+                opp_display,
                 column_config={
                     "Product": "Product",
                     "segment": "Product Tier",

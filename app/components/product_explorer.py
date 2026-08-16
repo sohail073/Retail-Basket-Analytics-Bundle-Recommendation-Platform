@@ -1,5 +1,5 @@
 import streamlit as st
-import pandas as pd
+from metrics.metrics import prepare_product_action_board
 
 def render_product_explorer(product_df, bundle_df):
     try:
@@ -71,45 +71,7 @@ def render_product_explorer(product_df, bundle_df):
                 horizontal=True, label_visibility="collapsed"
             )
 
-            df = product_df.copy()
-
-            high_pen_cutoff = df["basket_penetration"].quantile(0.75)
-            low_sales_cutoff = df["avg_monthly_sales"].quantile(0.25)
-
-            def map_role(row):
-                segment = str(row.get("segment", ""))
-                if row.get("in_bundle", False):
-                    return "Bundle Anchor"
-                if row["basket_penetration"] >= high_pen_cutoff:
-                    return "Basket Driver"
-                if segment in {"Underperformers", "Dead Stock"} or row["avg_monthly_sales"] <= low_sales_cutoff:
-                    return "Underperformer"
-                return "Core Seller"
-
-            def map_action(role):
-                if role == "Bundle Anchor":
-                    return "Pair with other products"
-                if role == "Basket Driver":
-                    return "Push in cart"
-                if role == "Underperformer":
-                    return "Test or reposition"
-                return "Maintain visibility"
-
-            df["Role"] = df.apply(map_role, axis=1)
-            df["Action"] = df["Role"].apply(map_action)
-
-            # Filtering Logic
-            if filter_choice == "Top Sellers":
-                df = df[
-                    (df["segment"].isin(["Top Performers", "Stars"])) |
-                    (df["avg_monthly_sales"] >= df["avg_monthly_sales"].quantile(0.75))
-                ]
-            elif filter_choice == "Basket Drivers":
-                df = df[df["Role"] == "Basket Driver"]
-            elif filter_choice == "Bundle Anchors":
-                df = df[df["Role"] == "Bundle Anchor"]
-            elif filter_choice == "Underperformers":
-                df = df[df["Role"] == "Underperformer"]
+            df = prepare_product_action_board(product_df, filter_choice)
 
             # Decision-ready table with explicit role-action mapping.
             display_df = df[["Product", "Role", "Action", "avg_monthly_sales", "basket_penetration", "demand_behavior"]]

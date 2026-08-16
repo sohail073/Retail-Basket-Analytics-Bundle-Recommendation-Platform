@@ -1,4 +1,5 @@
 import streamlit as st
+from metrics.metrics import prepare_bundle_display
 
 def render_bundle_explorer(bundle_df):
     try:
@@ -101,29 +102,7 @@ def render_bundle_explorer(bundle_df):
                 )
                 st.rerun()
 
-        # Sorting Logic
-        if bundle_sort == "Most Common":
-            bundle_view = bundle_df.sort_values("support", ascending=False)
-        elif bundle_sort == "Revenue":
-            bundle_view = bundle_df.sort_values("incremental_revenue", ascending=False)
-        elif bundle_sort == "Cross Sell":
-            bundle_view = bundle_df.sort_values("attach_rate", ascending=False)
-        else: # Hidden Bundles
-            bundle_view = bundle_df.sort_values("lift", ascending=False)
-
-        def get_action(row):
-            if row["lift"] >= 2.0 and row["attach_rate"] >= 0.25:
-                return "Strong Pair"
-            if row["lift"] >= 1.4 and row["attach_rate"] >= 0.15:
-                return "Good Add-on"
-            return "Test Pair"
-
-        # Prefer strong/add-on actions; if none exist for this filter, fall back to test actions.
-        bundle_view = bundle_view.copy()
-        bundle_view["action_label"] = bundle_view.apply(get_action, axis=1)
-        non_test_view = bundle_view[bundle_view["action_label"] != "Test Pair"]
-        using_test_fallback = non_test_view.empty and not bundle_view.empty
-        display_view = bundle_view if using_test_fallback else non_test_view
+        display_view, using_test_fallback = prepare_bundle_display(bundle_df, bundle_sort)
 
         if 'bundle_limit' not in st.session_state:
             st.session_state.bundle_limit = 6
