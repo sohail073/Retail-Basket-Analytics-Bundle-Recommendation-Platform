@@ -20,7 +20,7 @@ from config import (
     BUNDLE_HIGH_VALUE_LIFT,
     BUNDLE_CROSS_SELL_ATTACH_RATE,
 )
-from metrics import compute_incremental_revenue_vectorized   
+from metrics.metrics import compute_incremental_revenue_vectorized   
 
 # =============================================================================
 # Step 1 — Candidate Pruning

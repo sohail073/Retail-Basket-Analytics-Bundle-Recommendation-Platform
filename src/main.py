@@ -14,13 +14,13 @@
 import argparse
 from pathlib import Path
 
-from data_cleaning import load_and_clean
-from product_engine import (
+from cleaning.data_cleaning import load_and_clean
+from engines.product_engine import (
     build_product_base,
     build_product_behavior,
     build_product_action_table,
 )
-from bundle_engine import (
+from engines.bundle_engine import (
     prune_candidates,
     build_association_rules,
     build_bundle_candidates,
