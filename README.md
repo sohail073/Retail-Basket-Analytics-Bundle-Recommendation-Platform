@@ -168,7 +168,3 @@ For each recommended product pair, BasketWise produces:
 - Add Docker for consistent local setup.
 - Add dbt models and data-quality tests for database transformations.
 - Schedule recurring refreshes with Airflow when a recurring data source exists.
-
-## Resume-ready project description
-
-Built BasketWise, a Python and Streamlit retail analytics platform that transforms transaction data into product, inventory, and cross-sell recommendations. Implemented data validation and cleaning with Pandas; product segmentation and demand/price behavior metrics; and FP-Growth association rules to rank bundle opportunities by support, lift, attach rate, and incremental revenue. Delivered an interactive dashboard for product actions, bundle exploration, and hidden opportunity analysis.
