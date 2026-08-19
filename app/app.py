@@ -406,18 +406,12 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-def render_app_header(title="BasketWise", subtitle="Retail Intelligence for smarter product and bundle decisions"):
+def render_app_header(title="Retail Intelligence for smarter product and bundle decisions"):
     """Render a shared header across upload, processing, and dashboard views."""
     st.markdown(f"""
     <div class="app-shell-header">
         <div class="app-shell-brand">
             <div class="app-shell-logo">{title}</div>
-            <div class="app-shell-tagline">{subtitle}</div>
-        </div>
-        <div class="app-shell-header-actions">
-            <a class="app-shell-action" href="mailto:contact@basket-wise.app?subject=Request%20Custom%20Service">
-                Request Custom Service
-            </a>
         </div>
     </div>
     """, unsafe_allow_html=True)
@@ -594,27 +588,10 @@ def show_data_selection_modal():
                 reset_processing_state()
                 st.session_state.data_source = "upload"
                 st.rerun()
-        st.markdown("""
-        <div class="custom-service-card">
-            <h4>Need Custom Service?</h4>
-            <p>
-                Multi-product bundles, custom reports, tailored dataset support,
-                and store-specific analysis are available on request.
-            </p>
-            <a
-                class="custom-service-link"
-                href="mailto:contact@basket-wise.app?subject=Request%20Custom%20Service"
-            >
-                Request Custom Service
-            </a>
-        </div>
-        """, unsafe_allow_html=True)
 
 
 def show_upload_interface():
     """Show file upload interface — columns info always visible, side by side with uploader."""
-    st.markdown("<h3 style='color:#0F172A; margin-bottom:1.5rem;'>📤 Upload Your Dataset</h3>", unsafe_allow_html=True)
-    st.info("🔐 Privacy Notice: Your data never leaves your session. We don't store it, sell it, or see it..")
 
     left_col, right_col = st.columns([1.15, 1], gap="large")
 
@@ -780,41 +757,6 @@ def load_demo_data():
     return render_processing_state()
 
 
-def render_footer():
-    """Render footer matching landing page design."""
-    st.markdown("""
-        <style>
-        .footer-container {
-            text-align: center;
-            padding: 3rem 0;
-            margin-top: 4rem;
-            color: #475569;
-            border-top: 1px solid #E2E8F0;
-        }
-        .footer-logo {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: #0F172A;
-            margin-bottom: 0.5rem;
-            display: block;
-        }
-        .footer-text {
-            color: #475569;
-            font-size: 0.9rem;
-        }
-        </style>
-        <div class="footer-container">
-            <span class="footer-logo">BasketWise</span>
-            <p class="footer-text">
-                <a href="mailto:contact@basket-wise.app" style="color: #0F172A; text-decoration: none;">
-                    contact@basket-wise.app
-                </a>
-            </p>
-            <p class="footer-text">&copy; 2026 BasketWise Intelligence. Built for high-growth retail.</p>
-        </div>
-    """, unsafe_allow_html=True)
-
-
 # Main app logic
 def main():
     if 'data_loaded' not in st.session_state:
@@ -844,30 +786,29 @@ def main():
 
     if st.session_state.data_source is None:
         show_data_selection_modal()
-        render_footer()
+
         return
 
     if st.session_state.data_source == "demo" and not st.session_state.data_loaded:
-        render_app_header("BasketWise", "Analyze the demo dataset or request a tailored setup")
+        render_app_header("Analyze the demo dataset or request a tailored setup")
         if not load_demo_data():
-            render_footer()
+    
             return
 
     if st.session_state.data_source == "upload" and not st.session_state.data_loaded:
-        render_app_header("Upload Retail Data", "Bring your own transaction dataset into BasketWise")
+        render_app_header("Bring your own transaction dataset into Retail Analytics")
         if not show_upload_interface():
-            render_footer()
+    
             return
 
     if st.session_state.data_loaded:
         show_main_app()
 
-    render_footer()
 
 def show_main_app():
     """Show the main BasketWise application."""
     try:
-        render_app_header("BasketWise", "Retail Decision Engine")
+        render_app_header("Retail Decision Engine")
         # st.markdown("""
         # <div class="dashboard-intro">
         #     <h1 class="dashboard-title">Dashboard Overview</h1>
